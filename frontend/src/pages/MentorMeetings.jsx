@@ -250,7 +250,7 @@ const MentorMeetings = () => {
                 {/* Attendance Checkbox List */}
                 <div className="form-group">
                   <label className="form-label">Record Student Attendance</label>
-                  <div style={{ maxHeight: '120px', overflowY: 'auto', border: '1px solid var(--glass-border)', padding: '0.5rem', borderRadius: '8px', background: 'rgba(0,0,0,0.2)' }}>
+                  <div style={{ maxHeight: '120px', overflowY: 'auto', border: '1px solid var(--glass-border)', padding: '0.5rem', borderRadius: '8px', background: 'rgba(13, 148, 136, 0.08)' }}>
                     {notesData.attendance.map(a => (
                       <div key={a.studentId} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0.25rem 0' }}>
                         <input

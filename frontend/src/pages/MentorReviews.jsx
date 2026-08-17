@@ -137,7 +137,7 @@ const MentorReviews = () => {
             <button className="modal-close" onClick={() => setShowReviewModal(false)}>&times;</button>
             <h3 className="modal-title">Evaluate Weekly Report</h3>
             
-            <div style={{ background: 'rgba(0,0,0,0.15)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
+            <div style={{ background: 'rgba(13, 148, 136, 0.06)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', fontSize: '0.85rem' }}>
               <div><strong>Team:</strong> {selectedReport.teamId?.name} | Submitted by {selectedReport.submittedBy?.name}</div>
               <div style={{ marginTop: '0.5rem' }}><strong>Completed:</strong> {selectedReport.tasksCompleted}</div>
               {selectedReport.problemsFaced && (

@@ -27,7 +27,7 @@ const AdminDashboard = () => {
         <h3 className="card-title">System Activity Log</h3>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Recent activities recorded by the audit system.</p>
         <div style={{ marginTop: '1rem', textAlign: 'left', fontSize: '0.85rem' }}>
-          {!loading && dashboard.recentActivity.length === 0 ? <div style={{ padding: '0.5rem', color: 'var(--text-muted)' }}>No recorded activity yet.</div> : dashboard.recentActivity.map((activity) => <div key={activity._id} style={{ padding: '0.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}><strong>{activity.action}</strong>: {activity.details} <span style={{ color: 'var(--text-muted)' }}>({new Date(activity.createdAt).toLocaleString()})</span></div>)}
+          {!loading && dashboard.recentActivity.length === 0 ? <div style={{ padding: '0.5rem', color: 'var(--text-muted)' }}>No recorded activity yet.</div> : dashboard.recentActivity.map((activity) => <div key={activity._id} style={{ padding: '0.5rem', borderBottom: '1px solid rgba(13, 148, 136, 0.06)' }}><strong>{activity.action}</strong>: {activity.details} <span style={{ color: 'var(--text-muted)' }}>({new Date(activity.createdAt).toLocaleString()})</span></div>)}
         </div>
       </div>
       <div className="glass-card">

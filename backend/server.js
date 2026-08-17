@@ -1,7 +1,10 @@
+const path = require('path');
+const dotenv = require('dotenv');
+// Load env vars from absolute path to prevent loading from root when run from workspace root
+dotenv.config({ path: path.join(__dirname, '.env') });
+
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
-const path = require('path');
 const fs = require('fs');
 const connectDB = require('./config/db');
 
@@ -18,8 +21,7 @@ const documentRoutes = require('./route/documentRoutes');
 const meetingRoutes = require('./route/meetingRoutes');
 const feedbackRoutes = require('./route/feedbackRoutes');
 const dashboardRoutes = require('./route/dashboardRoutes');
-
-dotenv.config();
+const certificateRoutes = require('./route/certificateRoutes');
 
 const app = express();
 
@@ -27,6 +29,12 @@ const app = express();
 const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir);
+}
+
+// Ensure uploads/certificates subdirectory exists
+const certsDir = path.join(uploadsDir, 'certificates');
+if (!fs.existsSync(certsDir)) {
+  fs.mkdirSync(certsDir);
 }
 
 // Middleware
@@ -52,6 +60,7 @@ app.use('/api/documents', documentRoutes);
 app.use('/api/meetings', meetingRoutes);
 app.use('/api/feedbacks', feedbackRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/certificates', certificateRoutes);
 
 // Base route
 app.get('/', (req, res) => {

@@ -32,6 +32,8 @@ import StudentProgress from './pages/StudentProgress';
 import StudentDocuments from './pages/StudentDocuments';
 import StudentMeetings from './pages/StudentMeetings';
 import StudentFeedback from './pages/StudentFeedback';
+import StudentCertificate from './pages/StudentCertificate';
+import VerifyCertificate from './pages/VerifyCertificate';
 
 function App() {
   return (
@@ -42,6 +44,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/verify-certificate/:id" element={<VerifyCertificate />} />
 
           {/* Protected Admin Routes */}
           <Route
@@ -224,6 +227,16 @@ function App() {
               <ProtectedRoute allowedRoles={['Student']}>
                 <SidebarLayout>
                   <StudentFeedback />
+                </SidebarLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/certificate"
+            element={
+              <ProtectedRoute allowedRoles={['Student']}>
+                <SidebarLayout>
+                  <StudentCertificate />
                 </SidebarLayout>
               </ProtectedRoute>
             }

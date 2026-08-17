@@ -139,7 +139,7 @@ const StudentDocuments = () => {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxHeight: '500px', overflowY: 'auto' }}>
               {documents.map((doc) => (
-                <div key={doc._id} style={{ padding: '0.85rem', border: '1px solid var(--glass-border)', borderRadius: '8px', background: 'rgba(0,0,0,0.1)' }}>
+                <div key={doc._id} style={{ padding: '0.85rem', border: '1px solid var(--glass-border)', borderRadius: '8px', background: 'rgba(13, 148, 136, 0.04)' }}>
                   <div className="flex-between">
                     <span style={{ fontWeight: 'bold', fontSize: '0.9rem', color: 'var(--accent-primary)' }}>
                       {doc.type}
@@ -153,7 +153,7 @@ const StudentDocuments = () => {
                     File Name: {doc.name}
                   </p>
 
-                  <div className="flex-between" style={{ fontSize: '0.7rem', color: '#5a6678', borderTop: '1px solid rgba(255,255,255,0.02)', paddingTop: '0.5rem', marginTop: '0.5rem' }}>
+                  <div className="flex-between" style={{ fontSize: '0.7rem', color: '#5f8a82', borderTop: '1px solid rgba(13, 148, 136, 0.04)', paddingTop: '0.5rem', marginTop: '0.5rem' }}>
                     <span>Uploaded: {new Date(doc.createdAt).toLocaleDateString()}</span>
                     <a
                       href={`http://localhost:5000${doc.fileUrl}`}

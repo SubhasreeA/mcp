@@ -1,6 +1,10 @@
+const path = require('path');
+const dotenv = require('dotenv');
+// Load env vars from absolute path to prevent loading from root when run from workspace root
+dotenv.config({ path: path.join(__dirname, '.env') });
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-const dotenv = require('dotenv');
 const User = require('./model/User');
 const Team = require('./model/Team');
 const Project = require('./model/Project');
@@ -12,9 +16,7 @@ const Milestone = require('./model/Milestone');
 const Notification = require('./model/Notification');
 const AuditLog = require('./model/AuditLog');
 
-dotenv.config();
-
-const mongoURI = process.env.MONGO_URI || 'mongodb://localhost:27017/mcp';
+const mongoURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/mcp';
 
 const seedData = async () => {
   try {

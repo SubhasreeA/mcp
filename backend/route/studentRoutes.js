@@ -13,7 +13,7 @@ const { protect, authorize } = require('../middleware/authMiddleware');
 
 // Multer Config
 const upload = multer({
-  dest: 'uploads/',
+  dest: path.join(__dirname, '..', 'uploads'),
   fileFilter: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     if (file.mimetype === 'text/csv' || ext === '.csv') {

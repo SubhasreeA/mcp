@@ -167,7 +167,7 @@ const StudentTeam = () => {
         <div className="grid grid-2">
           {/* Members list */}
           <div className="glass-card">
-            <div className="flex-between" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '0.5rem', marginBottom: '1rem' }}>
+            <div className="flex-between" style={{ borderBottom: '1px solid rgba(13, 148, 136, 0.06)', paddingBottom: '0.5rem', marginBottom: '1rem' }}>
               <h3 className="card-title" style={{ border: 'none', margin: 0 }}>Team: {team.name}</h3>
               {isLeader && (
                 <span className="badge badge-admin">Team Leader</span>
@@ -235,7 +235,7 @@ const StudentTeam = () => {
             {editContributions ? (
               <div>
                 {contributionsData.map((c) => (
-                  <div key={c.studentId} className="form-group" style={{ borderBottom: '1px solid rgba(255,255,255,0.02)', paddingBottom: '0.75rem' }}>
+                  <div key={c.studentId} className="form-group" style={{ borderBottom: '1px solid rgba(13, 148, 136, 0.04)', paddingBottom: '0.75rem' }}>
                     <div className="flex-between" style={{ marginBottom: '0.25rem' }}>
                       <span style={{ fontSize: '0.9rem' }}>{c.name}</span>
                       <span style={{ fontWeight: 'bold' }}>{c.percentage}%</span>

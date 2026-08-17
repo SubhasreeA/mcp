@@ -98,7 +98,7 @@ const StudentFeedback = () => {
               </div>
             </div>
 
-            <div style={{ borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1rem', marginTop: '1.5rem' }}>
+            <div style={{ borderTop: '1px solid rgba(13, 148, 136, 0.06)', paddingTop: '1rem', marginTop: '1.5rem' }}>
               <div className="flex-between">
                 <span style={{ fontWeight: 'bold' }}>Total Mark Share Score:</span>
                 <span style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--accent-primary)' }}>
@@ -126,7 +126,7 @@ const StudentFeedback = () => {
                   fontSize: '0.95rem',
                   lineHeight: '1.6',
                   color: 'var(--text-primary)',
-                  background: 'rgba(0,0,0,0.15)',
+                  background: 'rgba(13, 148, 136, 0.06)',
                   padding: '1rem',
                   borderRadius: '8px',
                   border: '1px solid var(--glass-border)',
@@ -148,7 +148,7 @@ const StudentFeedback = () => {
               }}>
                 <div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>DIGITAL SIGNATURE APPROVAL</div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#2fb380', fontFamily: 'monospace' }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#059669', fontFamily: 'monospace' }}>
                     ✍️ {feedback.digitalSignature}
                   </div>
                 </div>

@@ -3,6 +3,9 @@ const Team = require('../model/Team');
 const User = require('../model/User');
 const logActivity = require('../utils/auditLogger');
 const Notification = require('../model/Notification');
+const Certificate = require('../model/Certificate');
+const generateCertificatePDF = require('../utils/certificateGenerator');
+const path = require('path');
 
 // @desc    Register a new project
 // @route   POST /api/projects
@@ -125,6 +128,83 @@ const updateProjectStatus = async (req, res) => {
         message: `Your project "${project.title}" status has been updated to "${status}"`
       }));
       await Notification.insertMany(notifications);
+
+      // Auto-generate certificates if status is set to Completed
+      if (status === 'Completed') {
+        try {
+          // Fetch mentor details
+          let mentorName = 'Faculty Advisor';
+          if (project.mentorId) {
+            const mentor = await User.findById(project.mentorId);
+            if (mentor) {
+              mentorName = mentor.name;
+            }
+          } else if (team.mentorId) {
+            const mentor = await User.findById(team.mentorId);
+            if (mentor) {
+              mentorName = mentor.name;
+            }
+          }
+
+          // Determine Academic Year dynamically
+          const today = new Date();
+          const currentYear = today.getFullYear();
+          const currentMonth = today.getMonth();
+          const academicYear = currentMonth >= 5 
+            ? `${currentYear}-${currentYear + 1}`
+            : `${currentYear - 1}-${currentYear}`;
+
+          const formattedDate = `${String(today.getDate()).padStart(2, '0')}-${String(today.getMonth() + 1).padStart(2, '0')}-${today.getFullYear()}`;
+
+          // Fetch team members (students)
+          const members = await User.find({ _id: { $in: team.members } });
+          
+          for (const member of members) {
+            // Check if certificate already exists
+            let cert = await Certificate.findOne({ studentId: member._id, projectId: project._id });
+            
+            if (!cert) {
+              cert = new Certificate({
+                studentId: member._id,
+                projectId: project._id,
+                projectTitle: project.title,
+                mentorName,
+                academicYear,
+                certificateUrl: 'temp',
+                qrCode: 'temp'
+              });
+              await cert.save();
+            }
+
+            const filename = `certificate_${member._id}_${project._id}.pdf`;
+            const outputPath = path.join(__dirname, '..', 'uploads', 'certificates', filename);
+            const verifyUrl = `http://localhost:5173/verify-certificate/${cert._id}`;
+
+            await generateCertificatePDF({
+              studentName: member.name,
+              registerNo: member.registerNo,
+              projectTitle: project.title,
+              mentorName,
+              academicYear,
+              issueDate: formattedDate,
+              verifyUrl,
+              outputPath
+            });
+
+            cert.certificateUrl = `/uploads/certificates/${filename}`;
+            cert.qrCode = cert._id.toString();
+            await cert.save();
+
+            // Send notification for certificate ready
+            await Notification.create({
+              recipientId: member._id,
+              message: `Your Project Completion Certificate for "${project.title}" has been generated! You can download it from your dashboard or profile.`
+            });
+          }
+        } catch (certError) {
+          console.error('Error generating certificate:', certError);
+        }
+      }
     }
 
     await logActivity(req.user._id, 'PROJECT_STATUS_UPDATE', `Updated project "${project.title}" status to "${status}"`, req);

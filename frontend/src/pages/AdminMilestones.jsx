@@ -150,7 +150,7 @@ const AdminMilestones = () => {
             {milestones.map((m) => {
               const countdown = calculateCountdown(m.dueDate);
               return (
-                <div key={m._id} style={{ padding: '1rem', border: '1px solid var(--glass-border)', borderRadius: '8px', background: 'rgba(0,0,0,0.1)' }}>
+                <div key={m._id} style={{ padding: '1rem', border: '1px solid var(--glass-border)', borderRadius: '8px', background: 'rgba(13, 148, 136, 0.04)' }}>
                   <div className="flex-between">
                     <span style={{ fontWeight: 'bold', fontSize: '0.95rem' }}>{m.title}</span>
                     <span className={`badge ${countdown.class}`}>{countdown.text}</span>

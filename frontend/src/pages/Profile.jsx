@@ -1,8 +1,18 @@
-import { useState, useContext } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import api from '../utils/api';
 
 const Profile = () => {
   const { user, changePassword } = useContext(AuthContext);
+  const [certificate, setCertificate] = useState(null);
+
+  useEffect(() => {
+    if (user && user.role === 'Student') {
+      api.get('/certificates/my-certificate')
+        .then(({ data }) => setCertificate(data))
+        .catch(err => console.warn('No certificate generated or verified yet', err));
+    }
+  }, [user]);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -92,6 +102,24 @@ const Profile = () => {
               <div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Phone Number</div>
                 <div style={{ fontSize: '1.1rem' }}>{user.phone}</div>
+              </div>
+            )}
+
+            {user.role === 'Student' && certificate && (
+              <div style={{ borderTop: '1px dashed var(--glass-border)', paddingTop: '1rem', marginTop: '0.5rem' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Project Certificate</div>
+                <div style={{ marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span className="badge badge-completed" style={{ background: 'var(--status-completed)', color: 'var(--bg-primary)', fontWeight: 'bold' }}>Completed ✅</span>
+                  <a 
+                    href={`http://localhost:5000${certificate.certificateUrl}`} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="btn btn-primary"
+                    style={{ fontSize: '0.75rem', padding: '0.35rem 0.75rem', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
+                  >
+                    📄 Download Certificate
+                  </a>
+                </div>
               </div>
             )}
           </div>

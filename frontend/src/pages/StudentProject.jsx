@@ -105,7 +105,7 @@ const StudentProject = () => {
               {/* Connector line */}
               <div style={{
                 position: 'absolute', top: '15px', left: '2rem', right: '2rem',
-                height: '4px', background: 'rgba(255,255,255,0.05)', zIndex: 1
+                height: '4px', background: 'rgba(13, 148, 136, 0.06)', zIndex: 1
               }} />
               
               {statusSteps.map((step, idx) => {

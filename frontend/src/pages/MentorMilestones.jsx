@@ -59,7 +59,7 @@ const MentorMilestones = () => {
             {milestones.map((m) => {
               const countdown = calculateCountdown(m.dueDate);
               return (
-                <div key={m._id} style={{ padding: '1.25rem', border: '1px solid var(--glass-border)', borderRadius: '10px', background: 'rgba(0,0,0,0.1)' }}>
+                <div key={m._id} style={{ padding: '1.25rem', border: '1px solid var(--glass-border)', borderRadius: '10px', background: 'rgba(13, 148, 136, 0.04)' }}>
                   <div className="flex-between">
                     <span style={{ fontWeight: 'bold', fontSize: '1rem', color: 'var(--accent-primary)' }}>{m.title}</span>
                     <span className={`badge ${countdown.class}`}>{countdown.text}</span>

@@ -43,15 +43,6 @@ const AdminAudit = () => {
 
       {error && <div className="alert alert-danger">{error}</div>}
 
-      <div className="glass-card" style={{ borderLeft: '4px solid var(--accent-primary)' }}>
-        <h3 className="card-title" style={{ color: 'var(--accent-primary)', border: 'none', padding: 0 }}>
-          🕊️ SDG 16 – Peace, Justice, and Strong Institutions
-        </h3>
-        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
-          To promote transparency and accountability in project monitoring, every state-modifying action—including log-in attempts, file uploads, mark additions, and student updates—is cryptographically recorded in this read-only audit log.
-        </p>
-      </div>
-
       {/* Filter Options */}
       <div className="glass-card">
         <h3 className="card-title">Filter Audit logs</h3>

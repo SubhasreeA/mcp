@@ -158,7 +158,7 @@ const MentorFeedback = () => {
                       padding: '1rem',
                       borderRadius: '8px',
                       border: `1px solid ${isSelected ? 'var(--accent-primary)' : 'var(--glass-border)'}`,
-                      background: isSelected ? 'rgba(102, 252, 241, 0.05)' : 'rgba(0,0,0,0.1)',
+                      background: isSelected ? 'rgba(13, 148, 136, 0.06)' : 'rgba(13, 148, 136, 0.04)',
                       cursor: 'pointer',
                       transition: 'all 0.3s ease',
                       display: 'flex',
@@ -195,8 +195,41 @@ const MentorFeedback = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmitEvaluation}>
-              <div style={{ background: 'rgba(0,0,0,0.15)', padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1.25rem', fontSize: '0.85rem' }}>
-                Evaluating: <strong>{selectedProj.title}</strong> (Team: {selectedProj.teamId.name})
+              <div style={{ background: 'rgba(13, 148, 136, 0.06)', padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1.25rem', fontSize: '0.85rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>Evaluating: <strong>{selectedProj.title}</strong> (Team: {selectedProj.teamId.name})</div>
+                <div>
+                  <span className={`badge badge-${selectedProj.status.toLowerCase().replaceAll(' ', '')}`}>{selectedProj.status}</span>
+                </div>
+              </div>
+
+              {/* Project Lifecycle Status Update */}
+              <div style={{ padding: '1rem', border: '1px dashed var(--glass-border)', borderRadius: '8px', background: 'rgba(13, 148, 136, 0.04)', marginBottom: '1.25rem' }}>
+                <label className="form-label">Update Project Lifecycle Status</label>
+                <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
+                  <select 
+                    className="form-control" 
+                    value={selectedProj.status} 
+                    onChange={async (e) => {
+                      try {
+                        const newStatus = e.target.value;
+                        const { data } = await api.put(`/projects/${selectedProj._id}/status`, { status: newStatus });
+                        setSelectedProj(data);
+                        setSuccess(`Project status updated to "${newStatus}" successfully.`);
+                        // Update the projects list too
+                        setProjects(prev => prev.map(p => p._id === data._id ? { ...p, status: newStatus } : p));
+                      } catch (err) {
+                        setError(err.response?.data?.message || 'Failed to update project status.');
+                      }
+                    }}
+                  >
+                    <option value="Draft">Draft</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Approved">Approved</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
               </div>
 
               {/* Rubric Parameters */}
@@ -228,7 +261,7 @@ const MentorFeedback = () => {
               </div>
 
               {/* Total Marks */}
-              <div style={{ margin: '1.25rem 0', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1rem' }}>
+              <div style={{ margin: '1.25rem 0', borderTop: '1px solid rgba(13, 148, 136, 0.06)', paddingTop: '1rem' }}>
                 <div className="flex-between" style={{ fontWeight: 'bold' }}>
                   <span>Cumulative Score</span>
                   <span style={{ color: 'var(--accent-primary)', fontSize: '1.15rem' }}>{totalMarks} / 60 Marks</span>
@@ -268,7 +301,7 @@ const MentorFeedback = () => {
               </div>
 
               {/* Digital signature */}
-              <div style={{ padding: '0.75rem', border: '1px dashed var(--glass-border)', borderRadius: '8px', background: 'rgba(0,0,0,0.1)', marginBottom: '1.25rem' }}>
+              <div style={{ padding: '0.75rem', border: '1px dashed var(--glass-border)', borderRadius: '8px', background: 'rgba(13, 148, 136, 0.04)', marginBottom: '1.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <input
                     type="checkbox"
